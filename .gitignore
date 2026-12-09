@@ -1,0 +1,26 @@
+# Environment and credential files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Local databases, uploads, vector indexes, and logs
+backend/storage/
+*.log
+*.sqlite
+*.sqlite3
+
+# Generated dependencies and build/test output
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.coverage

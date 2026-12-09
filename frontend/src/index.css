@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F5F7FA;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-muted: #F8FAFC;
+  --text-primary: #172033;
+  --text-secondary: #64748B;
+  --accent-primary: #315C85;
+  --accent-hover: #244869;
+  --border-color: #E2E8F0;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.025);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.dark {
+  --bg-main: #090D16;
+  --bg-sidebar: #0D131F;
+  --bg-card: #111826;
+  --bg-card-muted: #161F30;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-primary: #3B82F6;
+  --accent-hover: #2563EB;
+  --border-color: #1E293B;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #F43F5E;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(2, 6, 23, 0.45);
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bg-main);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.page-content > div:first-child:not(.page-heading-compact) {
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-content > div:first-child h2 {
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  line-height: 1.8rem;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.page-content > div:first-child p {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+}
+
+.page-content .bg-fintech-card {
+  box-shadow: var(--shadow-card);
+}
+
+.page-content table {
+  min-width: 680px;
+}
+
+.page-content thead th {
+  background-color: var(--bg-card-muted);
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.page-content tbody td {
+  vertical-align: middle;
+}
+
+.page-content.max-w-5xl {
+  max-width: 64rem;
+}
+
+.auth-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(49, 92, 133, 0.06), transparent 38%),
+    var(--bg-main);
+}
+
+.dark .auth-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(138, 169, 197, 0.08), transparent 38%),
+    var(--bg-main);
+}
+
+.auth-card {
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+}
+
+.dark .auth-card {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.auth-page input,
+.auth-page select {
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .page-content > div:first-child h2 {
+    font-size: 1.2rem;
+    line-height: 1.65rem;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+@keyframes streamHighlight {
+  0% {
+    background-color: rgba(16, 185, 129, 0.22);
+    box-shadow: inset 3px 0 0 #10B981;
+  }
+  45% {
+    background-color: rgba(59, 130, 246, 0.14);
+    box-shadow: inset 3px 0 0 #3B82F6;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+}
+
+.animate-stream-highlight {
+  animation: streamHighlight 2.4s ease-out forwards;
+}

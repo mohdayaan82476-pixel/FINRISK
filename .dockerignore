@@ -1,0 +1,12 @@
+.git
+**/.env
+**/.env.*
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/storage
+frontend
+report_assets
+FinRisk_AI_Mini_Project_Report*.docx
+FinRisk_AI_Mini_Project_Report*.pdf
