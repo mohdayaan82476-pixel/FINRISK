@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
+import { isAxiosError } from 'axios';
+import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { authService } from '../services/authService';
 import { useTheme } from '../contexts/ThemeContext';
@@ -9,6 +10,7 @@ import { Sun, Moon } from 'lucide-react';
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -26,11 +28,21 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      const data = await authService.login(email, password);
+      const data = await authService.login(email.trim(), password);
       login(data.access_token, data.user);
       navigate('/');
-    } catch (err: any) {
-      const message = err.response?.data?.detail || 'Invalid email or password. Please try again.';
+    } catch (err: unknown) {
+      let message = 'Invalid email or password. Please try again.';
+      if (isAxiosError(err)) {
+        const detail = err.response?.data?.detail;
+        if (typeof detail === 'string') {
+          message = detail;
+        } else if (Array.isArray(detail) && detail.length > 0 && typeof detail[0]?.msg === 'string') {
+          message = detail[0].msg.replace(/^Value error,\s*/i, '');
+        } else if (!err.response || err.response.status >= 502) {
+          message = 'Could not reach the server. Make sure the backend is running, then try again.';
+        }
+      }
       setError(message);
     } finally {
       setLoading(false);
@@ -103,13 +115,21 @@ export const LoginPage: React.FC = () => {
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   required
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-fintech-bg border border-fintech-border text-fintech-text placeholder-fintech-muted focus:outline-hidden focus:ring-1 focus:ring-fintech-accent focus:border-fintech-accent transition-all"
+                  className="w-full pl-9 pr-9 py-2 text-xs rounded-xl bg-fintech-bg border border-fintech-border text-fintech-text placeholder-fintech-muted focus:outline-hidden focus:ring-1 focus:ring-fintech-accent focus:border-fintech-accent transition-all"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-fintech-muted hover:text-fintech-text"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 

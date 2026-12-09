@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { isAxiosError } from 'axios';
 import { ShieldCheck, Lock, Mail, User, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { authService } from '../services/authService';
@@ -19,6 +20,16 @@ export const RegisterPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+    if (!trimmedName) {
+      setError('Full legal name is required.');
+      return;
+    }
+    if (!trimmedEmail) {
+      setError('Email address is required.');
+      return;
+    }
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
@@ -36,11 +47,24 @@ export const RegisterPage: React.FC = () => {
     setLoading(true);
 
     try {
-      const data = await authService.register(email, fullName, password);
+      const data = await authService.register(trimmedEmail, trimmedName, password);
       login(data.access_token, data.user);
       navigate('/');
-    } catch (err: any) {
-      const message = err.response?.data?.detail || 'Registration failed. Email may already be in use.';
+    } catch (err: unknown) {
+      let message = 'Registration failed. Please try again.';
+      if (isAxiosError(err)) {
+        const detail = err.response?.data?.detail;
+        if (typeof detail === 'string') {
+          message = detail;
+        } else if (Array.isArray(detail) && detail.length > 0) {
+          const firstMsg = detail[0]?.msg;
+          if (typeof firstMsg === 'string') {
+            message = firstMsg.replace(/^Value error,\s*/i, '');
+          }
+        } else if (!err.response || err.response.status >= 502) {
+          message = 'Could not reach the server. Make sure the backend is running, then try again.';
+        }
+      }
       setError(message);
     } finally {
       setLoading(false);
@@ -76,7 +100,7 @@ export const RegisterPage: React.FC = () => {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
         <div className="auth-card bg-fintech-card py-8 px-6 sm:px-10 border border-fintech-border rounded-2xl">
           {error && (
-            <div className="mb-5 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-start gap-2.5">
+            <div role="alert" className="mb-5 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               <p className="text-xs text-rose-700 dark:text-rose-300 font-medium">{error}</p>
             </div>
