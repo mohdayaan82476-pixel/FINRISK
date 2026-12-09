@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FinRisk AI
 
 **RAG-Powered Financial Risk Analysis, AML/CFT Monitoring & Compliance Investigation Platform**
@@ -129,3 +130,6 @@ cd backend
 cd frontend
 npm run build
 ```
+=======
+# FINRISK
+>>>>>>> 2ac1a4588aeb95f0c1bf72034cfa488d38828fff
